@@ -1,24 +1,24 @@
 # Introduction
 
-Aqua Toolkit is a **single page application (SPA)**, so it need to fetch data from online judges in order to fully function.
+Aqua Toolkit is a **single page application (SPA)**, so it needs to fetch data from online judges in order to fully function.
 
-We defined the APIs below you need to implement for your online judge, **don't forget to allow CORS for these APIs**.
+We defined the APIs below, you need to implement for your online judge, **don't forget to allow CORS for these APIs**.
 
 Don't be afraid of implementing them, there are tons of frameworks fit for you. We recommand **[Express](https://expressjs.com/)** for Node.js and **[FastAPI](https://fastapi.tiangolo.com/)** for Python.
 
 # Set your API base url
 
-In the index page of Aqua Toolkit, you can modify your remote setting, including change API base url, selecting wether authorizing or not, etc.
+At the index page of Aqua Toolkit, you can modify your remote setting, including changing API base url, selecting wether authorizing or not, inputing account and password, etc.
 
 # Authorization
 
-Aqua Toolkit provided authorize features for you, which means that you can protect your OJ from unexpected data leaking.
+Aqua Toolkit provided authorization features for you, which means that you can protect your OJ from unexpected data leaking.
 
-JWT is recommanded.
+We stored authorization data in session storage, and JWT is recommanded.
 
 ## [POST] /api/token
 
-Get authorized token.
+Login and get authorized token.
 
 ### Request body
 
