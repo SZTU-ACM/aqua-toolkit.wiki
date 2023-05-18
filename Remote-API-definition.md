@@ -125,3 +125,60 @@ If other server error occurred, send a 500 response with error code and message 
     "message": "<Your error message>"
 }
 ```
+
+## [GET] /api/teams
+
+Get teams data from contest ID list.
+
+### Request query string
+
+#### cids
+
+Contest ID list, each contest ID is an integer, and separated with a comma `,`.
+
+Example: `/api/teams?cids=1001,1002,1003`
+
+### Request header (Optional)
+
+#### Authorization
+
+If you need to authorize the request, Aqua Toolkit will fill the Authorization header with authorized token.
+
+Example: `Authorization: Bearer <Your authorized token>`
+
+### Responses
+
+#### 200 OK
+
+You need to send the list of contests meta data according to the contest ID list in MIME type of `application/json`.
+
+```json
+[
+    {
+        "cid": 1001,
+        "tid": "<Team ID>",
+        "name": "<Team name>",
+        "school": "<School name>",
+        "members": "<Member names>",
+        "coach": "<Coach name>"
+    },
+    ...
+]
+```
+
+⚠️ **If any of the contest in contest ID list cannot be accessed or fetch failed, you need to send a 500 Internal Server Error, instead of partial return in 200 OK**
+
+#### 401 Unauthorized
+
+If authorization is needed or failed, you need to send a 401 response.
+
+#### 500 Internal Server Error
+
+If other server error occurred, send a 500 response with error code and message in MIME type of `application/json`.
+
+```json
+{
+    "code": 114514,
+    "message": "<Your error message>"
+}
+```
