@@ -150,7 +150,7 @@ Example: `Authorization: Bearer <Your authorized token>`
 
 #### 200 OK
 
-You need to send the list of contests meta data according to the contest ID list in MIME type of `application/json`.
+You need to send the list of team data according to the contest ID list in MIME type of `application/json`.
 
 ```json
 [
@@ -164,6 +164,108 @@ You need to send the list of contests meta data according to the contest ID list
     },
     ...
 ]
+```
+
+⚠️ **If any of the contest in contest ID list cannot be accessed or fetch failed, you need to send a 500 Internal Server Error, instead of partial return in 200 OK**
+
+#### 401 Unauthorized
+
+If authorization is needed or failed, you need to send a 401 response.
+
+#### 500 Internal Server Error
+
+If other server error occurred, send a 500 response with error code and message in MIME type of `application/json`.
+
+```json
+{
+    "code": 114514,
+    "message": "<Your error message>"
+}
+```
+
+## [GET] /api/solutions
+
+Get solutions from contest ID list.
+
+**If no query string given, fetch all solutions**.
+
+### Request query string
+
+#### cids
+
+Contest ID list, each contest ID is an integer, and separated with a comma `,`.
+
+Example: `/api/solutions?cids=1001,1002,1003`
+
+#### sids (Optional)
+
+Solution ID list, each solution ID is an integer, and separated with a comma `,`.
+
+Fetch solutions in list, `sids` will ignore `after` and `before` query.
+
+Example: `/api/solutions?cids=1001,1002&sids=114514,114515`
+
+#### after (Optional)
+
+A Unix timestamp, fetch solutions after this time.
+
+Can be used with `before` query.
+
+Example: `/api/solutions?cids=1001,1002&after=114514`
+
+#### before (Optional)
+
+A Unix timestamp, fetch solutions before this time.
+
+Can be used with `after` query.
+
+Example: `/api/solutions?cids=1001,1002&after=114514&before=1919810`
+
+### Request header (Optional)
+
+#### Authorization
+
+If you need to authorize the request, Aqua Toolkit will fill the Authorization header with authorized token.
+
+Example: `Authorization: Bearer <Your authorized token>`
+
+#### 200 OK
+
+You need to send a `plain/text` with the format below:
+
+For each row:
+
+||0|1|2|3|4|
+|:----:|:----:|:----:|:----:|:----:|:----:|
+|**Name**|Contest ID|Team ID|Solution ID|Submission timestamp|Status|
+|**Type**|integer|string without quotes|integer|integer|`AC` or `WA` or `CE` or `PD` or `FR` or `UN`|
+|**Example**|`1001`|`Shimo-Kitazawa`|`114514`|`1919810`|`AC`|
+
+Status is a length-2 string, denotes the status:
+
+|Status|Definition|
+|:----:|----|
+|AC|Accepted|
+|WA|Wrong answer, including TLE, OLE, MLE, RE, etc|
+|CE|Compile error|
+|PD|Pending or judging|
+|FR|Submission after frozen|
+|UN|Unknown, Aqua Toolkit will ignore this status|
+
+Each column separated with tab character `\t`, each row separated with new line character `\n`.
+
+All rows **MUST** be sorted in ascending order of submission timestamp.
+
+Example:
+
+```text
+1001    team001    114514    1919810    AC
+1003    team001    114514    1919811    CE
+```
+
+Before escaped, example looks like:
+```text
+1001\tteam001\t114514\t1919810\tAC\n1003\tteam001\t114514\t1919811\tCE
 ```
 
 ⚠️ **If any of the contest in contest ID list cannot be accessed or fetch failed, you need to send a 500 Internal Server Error, instead of partial return in 200 OK**
