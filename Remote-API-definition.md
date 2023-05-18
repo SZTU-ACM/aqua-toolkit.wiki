@@ -4,7 +4,7 @@ Aqua Toolkit is a **single page application (SPA)**, so it need to fetch data fr
 
 We defined the APIs below you need to implement for your online judge, **don't forget to allow CORS for these APIs**.
 
-Don't be painic to implement them, there are tons of frameworks fit for you. We recommand **[Express](https://expressjs.com/)** for Node.js and **[FastAPI](https://fastapi.tiangolo.com/)** for Python.
+Don't be panic to implement them, there are tons of frameworks fit for you. We recommand **[Express](https://expressjs.com/)** for Node.js and **[FastAPI](https://fastapi.tiangolo.com/)** for Python.
 
 # Set your API base url
 
