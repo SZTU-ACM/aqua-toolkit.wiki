@@ -229,6 +229,8 @@ If you need to authorize the request, Aqua Toolkit will fill the Authorization h
 
 Example: `Authorization: Bearer <Your authorized token>`
 
+### Responses
+
 #### 200 OK
 
 You need to send a `plain/text` with the format below:
